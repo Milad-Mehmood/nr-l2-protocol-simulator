@@ -11,12 +11,15 @@ int main() {
 
     channel.set_uplink_receiver([&ue](const nr_l2::Packet& packet) { ue.receive(packet); });
     channel.set_downlink_receiver([&gnb](const nr_l2::Packet& packet) { gnb.receive(packet); });
-    ue.set_receive_callback([](const nr_l2::Packet& packet) {
-        std::cout << "UE received packet " << packet.id << " at sequence "
+    ue.set_receive_callback([&ue](const nr_l2::Packet& packet) {
+        std::cout << "Endpoint " << static_cast<int>(ue.endpoint_id())
+                  << " (UE) received packet " << packet.id << " at sequence "
                   << packet.sequence_number << "\n";
     });
-    gnb.set_receive_callback([](const nr_l2::Packet& packet) {
-        std::cout << "gNB received packet " << packet.id << " at sequence "
+    
+    gnb.set_receive_callback([&gnb](const nr_l2::Packet& packet) {
+        std::cout << "Endpoint " << static_cast<int>(gnb.endpoint_id())
+                  << " (gNB) received packet " << packet.id << " at sequence "
                   << packet.sequence_number << "\n";
     });
 

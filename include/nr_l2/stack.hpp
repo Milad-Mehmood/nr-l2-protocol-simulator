@@ -22,6 +22,7 @@ public:
         receive_callback_ = std::move(callback);
     }
     void receive(const Packet& packet);
+    [[nodiscard]] std::uint8_t endpoint_id() const noexcept { return endpoint_id_; }
     [[nodiscard]] const EndpointStats& stats() const noexcept { return stats_; }
 
 private:
